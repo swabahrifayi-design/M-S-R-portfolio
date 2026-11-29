@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MS Rifayi — Architecture & Interior Design, Kozhikode</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0c1322;--dusk:#1b2742;--sand:#efe3cf;--amber:#e3a35b;--paper:#f3f0e9;--mut:#a9b2c3;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);color:var(--sand);font:400 16px/1.6 Manrope,system-ui,sans-serif;scroll-behavior:smooth}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.05}
+h2{font-size:clamp(2rem,5vw,3.6rem)}
+a{color:inherit}
+nav{position:fixed;z-index:50;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(940px,94vw);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px 8px 20px;border-radius:99px;background:rgba(12,19,34,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(239,227,207,.16)}
+nav b{font:600 1.15rem 'Cormorant Garamond',serif;letter-spacing:.04em}
+nav div{display:flex;gap:18px;font-size:.85rem}nav div a{text-decoration:none;opacity:.8}nav div a:hover{opacity:1;color:var(--amber)}
+.btn{display:inline-block;padding:9px 18px;border-radius:99px;background:var(--amber);color:#1a1208;font-weight:600;font-size:.85rem;text-decoration:none;border:0;cursor:pointer}
+@media(max-width:700px){nav div{display:none}}
+.pin{position:relative}.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.stage>*{position:absolute}
+.fill{inset:0;width:100%;height:100%;object-fit:cover}
+/* fly */
+#fly{height:420vh}
+.sky{inset:0;background:linear-gradient(#16213d,#5b4a7a 45%,#e6a07a 85%,#f4c79a)}
+.cl{inset:-15% -25%;filter:blur(16px);will-change:transform,opacity}
+.cl.l{background:radial-gradient(ellipse 34% 26% at 22% 62%,#ffe6d2,transparent 70%),radial-gradient(ellipse 30% 22% at 40% 38%,#f6d0c4,transparent 70%),radial-gradient(ellipse 28% 24% at 12% 25%,#ffe0cc,transparent 70%)}
+.cl.r{background:radial-gradient(ellipse 34% 26% at 78% 58%,#ffe2cf,transparent 70%),radial-gradient(ellipse 30% 22% at 60% 30%,#f3c9c0,transparent 70%),radial-gradient(ellipse 28% 24% at 90% 80%,#ffddc8,transparent 70%)}
+.cl.m{background:radial-gradient(ellipse 60% 22% at 50% 92%,#ffe9d8,transparent 75%)}
+.hero{left:0;right:0;top:36%;text-align:center;padding:0 5vw;color:#fff;text-shadow:0 2px 30px rgba(60,30,40,.45)}
+.hero h1{font-size:clamp(3rem,11vw,8rem);letter-spacing:.02em}
+.hero p{margin-top:12px;font-size:clamp(.9rem,2vw,1.15rem);letter-spacing:.06em}
+.hero small{display:block;margin-top:34px;opacity:.85}
+.plane{width:clamp(70px,12vw,140px);left:0;top:0;will-change:transform}
+.cap{left:5vw;bottom:9vh;max-width:min(460px,88vw);padding:20px 22px;border-radius:14px;background:rgba(12,19,34,.66);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(239,227,207,.18)}
+.cap h3{font-size:1.9rem}.cap p{color:var(--mut);font-size:.92rem;margin-top:6px}
+/* rise */
+#rise{height:340vh}
+.plan{inset:0;background:#10192d}.plan img{width:100%;height:100%;object-fit:contain;filter:invert(1) sepia(.5) hue-rotate(180deg) brightness(.9);opacity:.55}
+.rend{inset:0;will-change:clip-path}
+.rend::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,19,34,.82),transparent 55%)}
+.big{left:5vw;top:50%;transform:translateY(-50%);z-index:2}
+.big .n{font:600 clamp(3.4rem,12vw,9rem)/1 'Cormorant Garamond',serif;color:var(--amber)}
+.big p{color:var(--sand);max-width:30ch}
+/* projects */
+section.s{padding:12vh 5vw}.w{max-width:1200px;margin:0 auto}
+.pick{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;margin-top:34px;align-items:start}
+.frame{position:relative;aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:#000}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s}
+.list button{display:block;width:100%;text-align:left;padding:16px 4px;background:none;color:inherit;border:0;border-bottom:1px solid rgba(239,227,207,.16);font:inherit;cursor:pointer;opacity:.55;transition:.25s}
+.list button.on{opacity:1;padding-left:16px;border-left:3px solid var(--amber)}
+.list strong{display:block;font:600 1.45rem 'Cormorant Garamond',serif}
+.list span{font-size:.85rem;color:var(--mut)}
+@media(max-width:800px){.pick{grid-template-columns:1fr}}
+/* inside */
+#inside{height:480vh}
+.back{filter:blur(6px) brightness(.5);transform:scale(1.1)}
+.room{inset:0;will-change:clip-path,opacity}
+.card{right:5vw;bottom:9vh;width:min(330px,88vw);padding:20px 22px;border-radius:16px;background:rgba(12,19,34,.6);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(239,227,207,.2);z-index:5}
+.card h3{font-size:1.8rem;margin:4px 0}.card p{color:var(--mut);font-size:.9rem}
+.card i{font-style:normal;font-size:.8rem;color:var(--amber)}
+/* plans */
+#plans{background:var(--paper);color:#1d2230}
+#plans .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 16px}
+.tabs button{padding:9px 16px;border-radius:99px;border:1px solid #1d2230;background:none;font:inherit;font-size:.88rem;cursor:pointer;color:#1d2230}
+.tabs button.on{background:#1d2230;color:var(--paper)}
+#plans img{width:100%;max-height:78vh;object-fit:contain;background:#fff;border:1px solid #d8d3c6}
+#plans p{margin-top:12px;color:#4b5266}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0;margin:34px 0;border-top:1px solid rgba(239,227,207,.2)}
+.svc div{padding:22px 20px 22px 0;border-bottom:1px solid rgba(239,227,207,.2)}
+.svc b{display:block;font:600 2rem 'Cormorant Garamond',serif;color:var(--amber)}
+.svc s{color:var(--mut)}
+form{display:grid;gap:12px;max-width:560px;margin-top:20px}
+input,select,textarea{width:100%;padding:13px 14px;border-radius:8px;border:1px solid rgba(239,227,207,.25);background:rgba(255,255,255,.05);color:inherit;font:inherit}
+select option{color:#000}
+.ct{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:22px;color:var(--mut)}
+footer{padding:30px 5vw 40px;text-align:center;color:var(--mut);font-size:.85rem}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+/* reels + works */
+.reels{display:flex;gap:16px;overflow-x:auto;padding:30px 0 14px;scroll-snap-type:x mandatory}
+.reels figure{flex:0 0 min(520px,84vw);scroll-snap-align:start}
+.reels video{width:100%;border-radius:8px;background:#000;display:block}
+.reels figcaption,.wk figcaption{margin-top:8px;font-size:.88rem;color:var(--mut)}
+.fl{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 22px}
+.fl button{padding:8px 15px;border-radius:99px;border:1px solid rgba(239,227,207,.3);background:none;color:inherit;font:inherit;font-size:.86rem;cursor:pointer}
+.fl button.on{background:var(--amber);border-color:var(--amber);color:#1a1208}
+.wk{columns:260px;column-gap:14px}
+.wk figure{break-inside:avoid;margin:0 0 16px;cursor:zoom-in}
+.wk img{width:100%;height:auto;border-radius:4px;background:#141c30}
+.wk em{font-style:normal;color:var(--amber)}
+#lb{position:fixed;inset:0;z-index:90;background:rgba(6,10,18,.96);display:none;align-items:center;justify-content:center;flex-direction:column;padding:56px 12px 20px}
+#lb.on{display:flex}#lb img{max-width:100%;max-height:calc(100svh - 120px);object-fit:contain}
+#lb p{margin-top:12px;text-align:center}#lb button{position:absolute;background:rgba(255,255,255,.1);color:#fff;border:0;border-radius:50%;width:44px;height:44px;font-size:1.4rem;cursor:pointer}
+#lb .x{top:calc(8px + env(safe-area-inset-top,0px));right:12px}#lb .pv{left:10px;top:50%}#lb .nx{right:10px;top:50%}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#fly,#rise,#inside{height:100vh}}
+
+/* interactive avatar section */
+#avatar-intro{position:relative;background:#f7f4ee;color:#1d2230;padding:9vh 5vw 7vh;overflow:hidden;border-top:1px solid #e4dfd4;border-bottom:1px solid #e4dfd4}
+.av-wrap{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1.1fr;gap:32px;align-items:center}
+.av-kicker{font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;color:#8a5a24;font-weight:600}
+.av-name{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(2.6rem,5.5vw,4.5rem);line-height:1.02;color:#121722;margin-top:8px}
+.av-role{font-size:.9rem;letter-spacing:.12em;text-transform:uppercase;color:#4b5266;margin-top:10px;font-weight:600}
+.av-bubble{position:relative;margin-top:22px;padding:16px 20px;border-radius:16px;background:#fff;border:1px solid #e0dad0;box-shadow:0 14px 32px rgba(18,23,34,.08);max-width:440px;transition:transform .25s ease}
+.av-bubble::after{content:"";position:absolute;right:-9px;top:24px;width:16px;height:16px;background:#fff;border-right:1px solid #e0dad0;border-top:1px solid #e0dad0;transform:rotate(45deg)}
+.av-bubble-tag{display:inline-block;font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#8a5a24;margin-bottom:4px}
+.av-bubble-text{font-size:.96rem;color:#1d2230;line-height:1.5;min-height:3em}
+.av-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.av-pills button{padding:8px 14px;border-radius:99px;border:1px solid #cfc8b8;background:#fff;color:#1d2230;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;transition:.2s}
+.av-pills button.on,.av-pills button:hover{background:#1d2230;color:#f7f4ee;border-color:#1d2230}
+.av-price-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px;max-width:440px}
+.av-price-card{background:#fff;border:1px solid #e0dad0;border-radius:12px;padding:10px 14px}
+.av-price-card b{display:block;font-family:'Cormorant Garamond',serif;font-size:1.35rem;color:#8a5a24}
+.av-price-card span{font-size:.8rem;color:#4b5266}
+.av-stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;user-select:none}
+.av-frame{position:relative;width:min(440px,90vw);aspect-ratio:1/1;border-radius:24px;overflow:hidden;cursor:pointer}
+.av-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .12s ease;mix-blend-mode:multiply;pointer-events:none}
+.av-frame img.on{opacity:1}
+.av-cta{margin-top:-26px;z-index:3;display:inline-flex;align-items:center;gap:8px;padding:11px 24px;border-radius:99px;background:#1d2230;color:#f7f4ee;text-decoration:none;font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 12px 26px rgba(18,23,34,.2);transition:transform .2s,background .2s}
+.av-cta:hover{transform:translateY(-2px);background:#8a5a24;color:#fff}
+.av-hint{margin-top:12px;font-size:.78rem;color:#666d80}
+@media(max-width:860px){.av-wrap{grid-template-columns:1fr;text-align:center}.av-bubble{margin-left:auto;margin-right:auto}.av-bubble::after{display:none}.av-pills{justify-content:center}.av-price-strip{margin-left:auto;margin-right:auto}}
+
+</style></head><body>
+<nav><b>MS RIFAYI</b><div><a href="#rise">Residence</a><a href="#projects">Projects</a><a href="#inside">Interiors</a><a href="#plans">Plans</a><a href="#reels">Reels</a><a href="#works">All works</a><a href="#book">Contact</a></div><a class="btn" href="#book">Book a project</a></nav>
+
+<section class="pin" id="fly"><div class="stage">
+<div class="sky"></div>
+<img class="fill" id="aer" src="images/wt2_p41.webp" alt="Aerial view of the Kerala Folk Lore Museum design" style="opacity:0">
+<div class="cl m" id="cm"></div><div class="cl l" id="cl"></div><div class="cl r" id="cr"></div>
+<div class="hero" id="hero"><h1>MS Rifayi</h1><p>Architecture, interiors and 3D visualisation from Kozhikode, Kerala</p><small>Scroll to fly in</small></div>
+<svg class="plane" id="pl" viewBox="0 0 120 40" fill="#fff"><path d="M2 20 L40 14 L70 2 L78 2 L62 16 L108 12 Q118 12 118 20 Q118 28 108 28 L62 24 L78 38 L70 38 L40 26 L2 20Z"/></svg>
+<div class="cap" id="cap1" style="opacity:0"><h3>Kerala Folk Lore Museum</h3><p>Ulliyeri, Kozhikode. 13,673 sq.ft on 192.75 cents, with a central open-to-sky courtyard, café and solar canopy.</p></div>
+</div></section>
+
+<section id="avatar-intro" aria-label="Interactive Architect Avatar">
+<div class="av-wrap">
+  <div>
+    <div class="av-kicker">Interactive Portfolio Guide · Kozhikode</div>
+    <h2 class="av-name">Muhammed Swabah Rifayi K</h2>
+    <div class="av-role">Architect · Interior &amp; 3D Visualization Designer</div>
+    <div class="av-bubble" id="avBubble">
+      <div class="av-bubble-tag" id="avTag">Live Assistant</div>
+      <div class="av-bubble-text" id="avText">Move your cursor around or tap a topic below — I’m here to walk you through my work and pricing!</div>
+    </div>
+    <div class="av-pills" id="avPills">
+      <button type="button" class="on" data-mode="welcome">Welcome</button>
+      <button type="button" data-mode="pricing">Total Pricing</button>
+      <button type="button" data-mode="details">My Details</button>
+      <button type="button" data-mode="stack">Software Stack</button>
+    </div>
+    <div class="av-price-strip">
+      <div class="av-price-card"><b>₹1,799</b><span>3D Exterior (Offer · Reg ₹1,999)</span></div>
+      <div class="av-price-card"><b>₹999</b><span>3D Interior per space</span></div>
+      <div class="av-price-card"><b>₹1.5 / sq.ft</b><span>2D CAD &amp; Working Drawings</span></div>
+      <div class="av-price-card"><b>1,100+</b><span>Projects · Survey, FM &amp; BOQ</span></div>
+    </div>
+  </div>
+  <div class="av-stage" id="avStage">
+    <div class="av-frame" id="avFrame">
+      <img src="images/avatar/center.webp" alt="Muhammed Swabah Rifayi avatar centered" data-pose="center" class="on">
+      <img src="images/avatar/left.webp" alt="Muhammed Swabah Rifayi avatar looking left" data-pose="left">
+      <img src="images/avatar/right.webp" alt="Muhammed Swabah Rifayi avatar looking right" data-pose="right">
+      <img src="images/avatar/wave.webp" alt="Muhammed Swabah Rifayi avatar waving hello" data-pose="wave">
+      <img src="images/avatar/point.webp" alt="Muhammed Swabah Rifayi avatar pointing to portfolio" data-pose="point">
+    </div>
+    <a class="av-cta" id="avCta" href="#rise">Explore Portfolio &rarr;</a>
+    <div class="av-hint">Move cursor left/right or click avatar to wave</div>
+  </div>
+</div>
+</section>
+
+<section class="pin" id="rise"><div class="stage">
+<div class="plan"><img src="images/wt1_p10.webp" alt="First floor plan of the White House residence" loading="lazy"></div>
+<div class="rend" id="rend"><img class="fill" src="images/wt1_p13.webp" alt="White House residence front elevation" loading="lazy"></div>
+<div class="big"><div class="n" id="cnt">0</div><p>sq.ft. The White House Residence in Oloppara, drawn on paper first, then built up in 3D.</p></div>
+</div></section>
+
+<section class="s" id="projects"><div class="w">
+<h2>Pick a project</h2>
+<div class="pick"><div class="frame" id="fr"></div><div class="list" id="ls"></div></div>
+</div></section>
+
+<section class="pin" id="inside"><div class="stage">
+<img class="fill back" src="images/wt2_p51.webp" alt="" loading="lazy">
+<div id="rooms"></div>
+<div class="card" id="card"><i id="ci"></i><h3 id="ct"></h3><p id="cp"></p></div>
+</div></section>
+
+<section class="s" id="plans"><div class="w">
+<h2>The drawings behind the renders</h2>
+<div class="tabs" id="tb"></div>
+<img id="pi" src="images/wt2_p38.webp" alt="Floor plan" loading="lazy"><p id="pp"></p>
+</div></section>
+
+<section class="s" id="reels"><div class="w">
+<h2>YARA Boutique reels</h2>
+<p style="margin-top:10px;color:var(--mut)">Interior and exterior of YARA Bridal Boutique, designed by Green Arc.</p>
+<div class="reels" id="rl"></div>
+</div></section>
+
+<section class="s" id="works"><div class="w">
+<h2>All works</h2>
+<p style="margin-top:10px;color:var(--mut)">Every render, drawing and survey sheet, shown in full without cropping. Tap an image to open it large.</p>
+<div class="fl" id="fl"></div><div class="wk" id="wk"></div>
+</div></section>
+<div id="lb" role="dialog" aria-label="Image viewer"><button class="x" aria-label="Close">×</button><button class="pv" aria-label="Previous">‹</button><img alt=""><p></p><button class="nx" aria-label="Next">›</button></div>
+
+<section class="s" id="book"><div class="w">
+<h2>Book 2D drawings, 3D views or a survey</h2>
+<p style="margin-top:12px;max-width:60ch;color:var(--mut)">Over 1,100 architectural, civil and survey projects, drawn in AutoCAD, Revit, SketchUp, 3ds Max, Lumion, Corona, D5 Render and V-Ray.</p>
+<div class="svc"><div><b>₹1,799</b>3D exterior view<br><s>₹1,999</s> follower offer</div><div><b>₹999</b>3D interior view<br>per space</div><div><b>₹1.5</b>2D drawings<br>per sq.ft</div><div><b>Custom</b>Land survey, FM sketch,<br>BOQ and cost estimate</div></div>
+<form id="f"><input name="n" placeholder="Your name" required><input name="p" placeholder="Phone / WhatsApp" required>
+<select name="s"><option>3D Exterior</option><option>3D Interior</option><option>2D Plan</option><option>Survey / FM</option><option>BOQ</option><option>Full 2D + 3D</option></select>
+<input name="l" placeholder="Location and area (sq.ft or cents)"><textarea name="d" rows="3" placeholder="Project details"></textarea>
+<button class="btn" type="submit">Send on WhatsApp</button></form>
+<div class="ct"><a href="tel:+919207965251">+91 92079 65251</a><a href="mailto:Swabahrifayi@gmail.com">Swabahrifayi@gmail.com</a><a href="https://instagram.com/m_s_rifayi">@m_s_rifayi</a><a href="https://instagram.com/green__arc">@green__arc</a></div>
+</div></section>
+<footer>Muhammed Swabah Rifayi K · Karichola, Thamarassery, Kozhikode, Kerala</footer>
+
+<script src="data.js"></script>
+<script>
+const $=i=>document.getElementById(i),cl=x=>Math.min(1,Math.max(0,x)),sg=(p,a,b)=>cl((p-a)/(b-a));
+const P=[["wt1_p13","White House Residence","Oloppara, Kozhikode","Residential · 3,491 sq.ft"],["wt2_p51","Kerala Folk Lore Museum","Ulliyeri, Kozhikode","Civic · 13,673 sq.ft"],["up_01","White & Jaali Slatted Villa","Manjeri, Malappuram","Exterior 3D"],["up_04","Flowing Ribbon-Slab Residence","Kalpetta, Wayanad","Exterior 3D"],["up_05","Lavender & Brick Pitched-Roof Home","Perinthalmanna, Malappuram","Exterior 3D"],["up_new_curved","Curved-Cantilever Stone Villa","Kozhikode","Exterior 3D"]];
+const R=[["wt1_p23","Penthouse living","White House, Oloppara"],["wt1_p25","Staircase and courtyard","White House, Oloppara"],["up_03","Home theatre","Beach Road, Calicut"],["up_new_kitchen_4_1","Curved-arch kitchen","Kozhikode"],["up_07","Studio workspace","Mukkom, Kozhikode"]];
+const T=[["wt2_p38","Museum ground floor","Kerala Folk Lore Museum, Ulliyeri. Working plan of the 13,673 sq.ft building."],["wt2_p37","Museum site plan","Building placed within the 192.75 cent boundary."],["wt1_p10","White House first floor","White House Residence, Oloppara. 3,491 sq.ft."]];
+$("fr").innerHTML=P.map((p,i)=>`<img src="images/${p[0]}.webp" alt="${p[1]}" style="opacity:${i?0:1}" ${i?'loading="lazy"':''}>`).join("");
+$("ls").innerHTML=P.map((p,i)=>`<button class="${i?'':'on'}"><strong>${p[1]}</strong><span>${p[2]} · ${p[3]}</span></button>`).join("");
+[...$("ls").children].forEach((b,i)=>b.onclick=()=>{[...$("ls").children].forEach((x,j)=>x.classList.toggle("on",i==j));[...$("fr").children].forEach((x,j)=>x.style.opacity=i==j?1:0)});
+$("rooms").innerHTML=R.map(r=>`<img class="fill room" src="images/${r[0]}.webp" alt="${r[1]}" loading="lazy">`).join("");
+$("tb").innerHTML=T.map((t,i)=>`<button class="${i?'':'on'}">${t[1]}</button>`).join("");
+[...$("tb").children].forEach((b,i)=>b.onclick=()=>{[...$("tb").children].forEach((x,j)=>x.classList.toggle("on",i==j));$("pi").src=`images/${T[i][0]}.webp`;$("pp").textContent=T[i][2]});
+$("pp").textContent=T[0][2];
+const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const pr=id=>{if(rm)return 1;const r=$(id).getBoundingClientRect();return cl(-r.top/(r.height-innerHeight))};
+function tick(){
+ let p=pr("fly");
+ $("cl").style.transform=`translateX(${-sg(p,.12,.6)*70}%) scale(${1+sg(p,.12,.6)*.5})`;$("cl").style.opacity=1-sg(p,.35,.65);
+ $("cr").style.transform=`translateX(${sg(p,.12,.6)*70}%) scale(${1+sg(p,.12,.6)*.5})`;$("cr").style.opacity=1-sg(p,.35,.65);
+ $("cm").style.opacity=1-sg(p,.25,.55);
+ $("hero").style.opacity=1-sg(p,.04,.28);$("hero").style.transform=`translateY(${-sg(p,0,.3)*60}px)`;
+ let a=sg(p,0,.55),W=innerWidth,H=innerHeight;
+ $("pl").style.transform=`translate(${-140+a*(W+280)}px,${H*.72-a*H*.55}px) rotate(${-8-a*6}deg)`;$("pl").style.opacity=rm?0:1-sg(p,.5,.62);
+ $("aer").style.opacity=sg(p,.1,.5);$("aer").style.transform=`scale(${1.6-.6*sg(p,.15,1)})`;
+ $("cap1").style.opacity=sg(p,.7,.85);
+ p=pr("rise");let u=sg(p,.08,.85);
+ $("rend").style.clipPath=`inset(${(1-u)*100}% 0 0 0)`;$("cnt").textContent=Math.round(3491*u).toLocaleString("en-US");
+ p=pr("inside");let w=sg(p,0,.22),rs=$("rooms").children;
+ rs[0].style.clipPath=`inset(${(1-w)*17}% ${(1-w)*27}% ${(1-w)*17}% ${(1-w)*27}% round ${(1-w)*6}px)`;rs[0].style.transform=`scale(${1.08-.08*w})`;
+ let k=0;for(let i=1;i<rs.length;i++){const s=.25+(i-1)*.18;rs[i].style.opacity=sg(p,s,s+.08);if(p>=s+.04)k=i}
+ $("card").style.opacity=sg(p,.12,.24);$("ci").textContent=`Room ${k+1} of ${R.length}`;$("ct").textContent=R[k][1];$("cp").textContent=R[k][2];
+}
+addEventListener("scroll",()=>requestAnimationFrame(tick),{passive:true});addEventListener("resize",tick);tick();
+$("f").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),m=`Hi Rifayi, I’d like to book: ${f.get("s")}\nName: ${f.get("n")}\nPhone: ${f.get("p")}\nLocation / area: ${f.get("l")}\nDetails: ${f.get("d")}`;open("https://wa.me/919207965251?text="+encodeURIComponent(m),"_blank")};
+
+$("rl").innerHTML=V.map(v=>`<figure><video controls playsinline preload="none" poster="videos/${v.f}.jpg" src="videos/${v.f}.mp4" style="aspect-ratio:${v.w}/${v.h}"></video><figcaption>${v.t}</figcaption></figure>`).join("");
+const cats=["All",...new Set(G.map(g=>g.c))];let cur=[],ci=0,cj=0;
+$("fl").innerHTML=cats.map((c,i)=>`<button class="${i?'':'on'}">${c} (${c=="All"?G.length:G.filter(g=>g.c==c).length})</button>`).join("");
+function draw(c){cur=G.filter(g=>c=="All"||g.c==c);$("wk").innerHTML=cur.map((g,i)=>`<figure data-i="${i}"><img src="images/g/${g.i[0][0]}.webp" width="${g.i[0][1]}" height="${g.i[0][2]}" alt="${g.t}" loading="lazy" decoding="async"><figcaption>${g.t}${g.i.length>1?` <em>${g.i.length} views</em>`:""}</figcaption></figure>`).join("")}
+[...$("fl").children].forEach((b,i)=>b.onclick=()=>{[...$("fl").children].forEach(x=>x.classList.toggle("on",x==b));draw(cats[i])});
+draw("All");
+const lb=$("lb");
+function show(){const g=cur[ci],m=g.i[cj];lb.querySelector("img").src=`images/g/${m[0]}.webp`;lb.querySelector("img").alt=g.t;lb.querySelector("p").textContent=g.t+(g.i.length>1?` · view ${cj+1} of ${g.i.length}`:"")}
+function step(d){const g=cur[ci];if(g.i.length>1){cj=(cj+d+g.i.length)%g.i.length}else{ci=(ci+d+cur.length)%cur.length;cj=0}show()}
+$("wk").onclick=e=>{const f=e.target.closest("figure");if(!f)return;ci=+f.dataset.i;cj=0;show();lb.classList.add("on")};
+lb.querySelector(".x").onclick=()=>lb.classList.remove("on");lb.querySelector(".pv").onclick=()=>step(-1);lb.querySelector(".nx").onclick=()=>step(1);
+addEventListener("keydown",e=>{if(!lb.classList.contains("on"))return;if(e.key=="Escape")lb.classList.remove("on");if(e.key=="ArrowLeft")step(-1);if(e.key=="ArrowRight")step(1)});
+
+(function(){
+  const sec=document.getElementById("avatar-intro"),
+        frame=document.getElementById("avFrame"),
+        cta=document.getElementById("avCta"),
+        tag=document.getElementById("avTag"),
+        txt=document.getElementById("avText"),
+        pills=document.getElementById("avPills");
+  if(!sec||!frame)return;
+  const imgs=[...frame.querySelectorAll("img")];
+  const msgs={
+    welcome:["Live Assistant","Hello & welcome! I’m Muhammed Swabah Rifayi K — move your cursor or tap a topic to see my details & pricing."],
+    pricing:["Total Pricing","3D Exterior: ₹1,799 (follower offer, reg ₹1,999) · 3D Interior: ₹999/space · 2D CAD: ₹1.5/sq.ft · Custom Survey & BOQ."],
+    details:["Verified Details","Principal Architect at Oxion Design Studio & Co-founder of Green Arc, Thamarassery, Kozhikode. 1,100+ projects delivered."],
+    stack:["Software Stack","AutoCAD, Revit, SketchUp, 3ds Max, V-Ray, Lumion, Corona, D5 Render, Enscape & Coohom Pro."]
+  };
+  let lockedMode=null,waveTimer=null;
+  function setPose(p){imgs.forEach(im=>im.classList.toggle("on",im.dataset.pose===p))}
+  function setMsg(t,m){tag.textContent=t;txt.textContent=m}
+  pills.querySelectorAll("button").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      pills.querySelectorAll("button").forEach(b=>b.classList.remove("on"));
+      btn.classList.add("on");
+      const mode=btn.dataset.mode;
+      lockedMode=mode==="welcome"?null:mode;
+      setMsg(msgs[mode][0],msgs[mode][1]);
+      setPose(mode==="pricing"?"point":"wave");
+      clearTimeout(waveTimer);
+      waveTimer=setTimeout(()=>setPose("center"),1800);
+    });
+  });
+  function react(clientX){
+    const r=frame.getBoundingClientRect();
+    const dx=(clientX-(r.left+r.width/2))/(r.width*.65);
+    if(dx<-0.35){
+      setPose("left");
+      if(!lockedMode)setMsg("Mouse Cursor Left","Checking the left? 2D CAD plans start at ₹1.5/sq.ft & 1,100+ projects delivered!");
+    }else if(dx>0.35){
+      setPose("right");
+      if(!lockedMode)setMsg("Mouse Cursor Right","Over on the right? 3D Exterior starts at ₹1,799 & 3D Interior at ₹999/space!");
+    }else{
+      setPose("center");
+      if(!lockedMode)setMsg(msgs.welcome[0],msgs.welcome[1]);
+    }
+  }
+  sec.addEventListener("mousemove",e=>{if(e.target!==cta)react(e.clientX)});
+  sec.addEventListener("mouseleave",()=>{setPose("center");if(!lockedMode)setMsg(msgs.welcome[0],msgs.welcome[1])});
+  sec.addEventListener("touchmove",e=>{if(e.touches[0])react(e.touches[0].clientX)},{passive:true});
+  frame.addEventListener("click",()=>{
+    setPose("wave");
+    if(!lockedMode)setMsg("Hello & Welcome!","Hi there! Tap Explore Portfolio below to see my 2D plans, 3D renders, and YARA reels.");
+    clearTimeout(waveTimer);
+    waveTimer=setTimeout(()=>setPose("center"),2000);
+  });
+  cta.addEventListener("mouseenter",()=>{
+    setPose("point");
+    if(!lockedMode)setMsg("Explore Portfolio","Click below to jump straight into my architectural & 3D projects!");
+  });
+  cta.addEventListener("mouseleave",()=>setPose("center"));
+})();
+
+</script></body></html>
